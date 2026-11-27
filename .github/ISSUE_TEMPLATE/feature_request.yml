@@ -1,0 +1,41 @@
+name: Feature Request
+description: Propose a new feature or enhancement for the Macool macOS app, BLE protocol support, or thermal algorithms.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - macOS App UI / UX
+        - Thermal Curve / Anti-Condensation Safety
+        - BLE Protocol & Cooler Features
+        - Documentation / Localization
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: Describe what limitation or workflow gap you are trying to solve.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Describe the behavior, UI, or algorithm change you envision.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any alternative approaches, workarounds, or trade-offs you have considered.
+    validations:
+      required: false

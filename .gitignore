@@ -1,0 +1,50 @@
+# macOS system files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# SwiftPM & Xcode build artifacts
+.build/
+.swiftpm/
+build/
+app/.build/
+app/build/
+DerivedData/
+*.xcodeproj
+*.xcworkspace
+*.xcuserstate
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Local captures & proprietary inputs
+apks/
+*_result.json
+.env
+.env.*
+*.local
+*.log
+dist/
+
+# Editor / IDE temporary files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

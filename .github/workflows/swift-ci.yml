@@ -1,0 +1,43 @@
+name: Swift CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build, Test & Script Syntax (macos-15)
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Print toolchain info
+        run: |
+          swift --version
+          xcodebuild -version
+          python3 --version
+
+      - name: Run Swift unit tests
+        working-directory: app
+        run: swift test
+
+      - name: Build Swift release binary
+        working-directory: app
+        run: swift build -c release
+
+      - name: Verify Python tooling script syntax
+        run: python3 -m py_compile tools/ble_bench_probe.py

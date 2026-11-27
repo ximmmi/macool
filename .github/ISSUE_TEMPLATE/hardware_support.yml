@@ -1,0 +1,61 @@
+name: Hardware / Cooler Support Request
+description: Request or contribute clean-room BLE support for a new thermoelectric cooler model.
+title: "[Hardware]: "
+labels:
+  - hardware-support
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Macool follows **strict clean-room rules**: please provide only black-box hardware observations (GATT discovery dumps, USB-PD power measurements, temperature logs). **Do NOT upload or paste proprietary vendor APKs, decompiled code, or copyrighted vendor images.**
+
+  - type: input
+    id: cooler_model
+    attributes:
+      label: Cooler brand, model name & SKU
+      placeholder: "e.g., RedMagic Cooler 6 Pro+ (PA1246)"
+    validations:
+      required: true
+
+  - type: input
+    id: ble_advertising
+    attributes:
+      label: BLE advertised local name, service UUIDs & manufacturer data
+      placeholder: "e.g., Local Name: REDMAGIC Cooler 6 pro+, Service: 0x4A41, Mfr: 0x08CA [...]"
+    validations:
+      required: true
+
+  - type: input
+    id: firmware_version
+    attributes:
+      label: Firmware / hardware revision (0x2A26 / 0x2A28)
+      placeholder: "e.g., V1.x.x"
+    validations:
+      required: false
+
+  - type: textarea
+    id: gatt_dump
+    attributes:
+      label: Clean-room GATT services & characteristics dump
+      description: Capture with `tools/ble_bench_probe.py` or a generic BLE scanner (redact your personal CoreBluetooth peripheral UUID).
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: observations
+    attributes:
+      label: Observed modes, gear range & USB-PD wattage measurements
+      description: Describe verified power draw, fan/TEC modes, and notification bytes.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: clean_room_ack
+    attributes:
+      label: Clean-room & privacy verification
+      options:
+        - label: I confirm this report contains NO proprietary APK files, NO decompiled/disassembled code, and NO copyrighted vendor images.
+          required: true
+        - label: I have redacted personal CoreBluetooth peripheral UUIDs, serial numbers, and local paths.
+          required: true

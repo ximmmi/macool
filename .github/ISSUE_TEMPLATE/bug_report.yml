@@ -1,0 +1,84 @@
+name: Bug Report
+description: Report a bug in the Macool macOS app, BLE control, or anti-condensation guard.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! For security vulnerabilities or critical thermal/OTA safety issues, please use [GitHub Private Vulnerability Reporting](https://github.com/ximmmi/macool/security/advisories/new) instead of a public issue.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - macOS App UI / MenuBar / 3D Stage
+        - BLE Connection & Protocol
+        - Auto Thermal Curve / Dew-Point Guard
+        - AppleSMC / IOHID Thermal Sensors
+        - Documentation / Tooling
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear, concise description of the bug and what you expected to happen instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Connect cooler over BLE
+        2. Switch mode to ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: input
+    id: mac_env
+    attributes:
+      label: Mac model & macOS version
+      placeholder: "e.g., MacBook Air 13\" M4, macOS 15.3"
+    validations:
+      required: true
+
+  - type: input
+    id: app_version
+    attributes:
+      label: Macool version / commit SHA
+      placeholder: "e.g., v1.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: cooler_fw
+    attributes:
+      label: Cooler model & firmware version (0x2A28)
+      description: Visible in Macool's Diagnostics console after connecting.
+      placeholder: "e.g., RM Magcooler 8pro / V8.4.7"
+    validations:
+      required: false
+
+  - type: input
+    id: pd_charger
+    attributes:
+      label: USB-PD power adapter & cable wattage
+      placeholder: "e.g., 65 W USB-PD GaN charger + 100 W E-Marker cable"
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized diagnostics logs or screenshots
+      description: Please redact personal CoreBluetooth peripheral UUIDs, serial numbers, or local file paths before pasting.
+      render: text
+    validations:
+      required: false
